@@ -1,0 +1,457 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FitGear - Customer Registration</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #111111, #2b2b2b);
+            color: #222;
+        }
+
+        /* Header */
+        header {
+            background: #e63946;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 38px;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            margin: 8px 0 0;
+            font-size: 17px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .form-card h2 {
+            text-align: center;
+            color: #e63946;
+            margin-top: 0;
+            font-size: 28px;
+        }
+
+        .form-card .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #e63946;
+            box-shadow: 0 0 5px rgba(230, 57, 70, 0.3);
+        }
+
+        /* Two Column Layout */
+        .row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .row .form-group {
+            flex: 1;
+        }
+
+        /* Radio and Checkbox */
+        .options {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .options label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .options input {
+            width: auto;
+        }
+
+        /* Range */
+        input[type="range"] {
+            accent-color: #e63946;
+            padding: 0;
+        }
+
+        /* Color */
+        input[type="color"] {
+            width: 70px;
+            height: 45px;
+            padding: 3px;
+            cursor: pointer;
+        }
+
+        /* Submit Button */
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #e63946;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #c62828;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .form-card {
+                padding: 25px;
+            }
+
+            header h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <h1>FITGEAR</h1>
+        <p>Premium Fitness Equipment Store</p>
+    </header>
+
+
+    <!-- Registration Form -->
+    <div class="container">
+
+        <div class="form-card">
+
+            <h2>Join FitGear</h2>
+
+            <p class="subtitle">
+                Create your account and start your fitness journey today.
+            </p>
+
+            <form action="#" method="post">
+
+                <!-- Personal Information -->
+                <div class="row">
+
+                    <!-- Full Name -->
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            required>
+                    </div>
+
+                    <!-- Age -->
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input
+                            type="number"
+                            id="age"
+                            name="age"
+                            min="18"
+                            max="60"
+                            placeholder="18 - 60">
+                    </div>
+
+                </div>
+
+
+                <!-- Email -->
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="example@email.com"
+                        required>
+
+                </div>
+
+
+                <!-- Password -->
+                <div class="form-group">
+
+                    <label for="password">Create Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter a secure password"
+                        required>
+
+                </div>
+
+
+                <!-- Date of Birth -->
+                <div class="form-group">
+
+                    <label for="dob">Date of Birth</label>
+
+                    <input
+                        type="date"
+                        id="dob"
+                        name="dob">
+
+                </div>
+
+
+                <!-- Gender -->
+                <div class="form-group">
+
+                    <label>Gender</label>
+
+                    <div class="options">
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="gender"
+                                value="male">
+                            Male
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="gender"
+                                value="female">
+                            Female
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="gender"
+                                value="other">
+                            Other
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Fitness Interests -->
+                <div class="form-group">
+
+                    <label>Fitness Interests</label>
+
+                    <div class="options">
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                name="fitness"
+                                value="strength">
+                            Strength Training
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                name="fitness"
+                                value="cardio">
+                            Cardio
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                name="fitness"
+                                value="yoga">
+                            Yoga
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                name="fitness"
+                                value="home">
+                            Home Workout
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Course / Fitness Level -->
+                <div class="form-group">
+
+                    <label for="course">Fitness Level</label>
+
+                    <select id="course" name="course">
+
+                        <option value="beginner">
+                            Beginner
+                        </option>
+
+                        <option value="intermediate">
+                            Intermediate
+                        </option>
+
+                        <option value="advanced">
+                            Advanced
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- City with Datalist -->
+                <div class="form-group">
+
+                    <label for="city">City</label>
+
+                    <input
+                        list="cities"
+                        id="city"
+                        name="city"
+                        placeholder="Enter or select your city">
+
+                    <datalist id="cities">
+
+                        <option value="Chennai">
+                        <option value="Coimbatore">
+                        <option value="Madurai">
+                        <option value="Bengaluru">
+                        <option value="Hyderabad">
+                        <option value="Mumbai">
+
+                    </datalist>
+
+                </div>
+
+
+                <!-- Fitness Experience -->
+                <div class="form-group">
+
+                    <label for="rating">
+                        Rate Your Fitness Experience: 1 - 10
+                    </label>
+
+                    <input
+                        type="range"
+                        id="rating"
+                        name="rating"
+                        min="1"
+                        max="10"
+                        value="5">
+
+                </div>
+
+
+                <!-- Favorite Color -->
+                <div class="form-group">
+
+                    <label for="color">
+                        Choose Your Favorite Color
+                    </label>
+
+                    <input
+                        type="color"
+                        id="color"
+                        name="color"
+                        value="#e63946">
+
+                </div>
+
+
+                <!-- Submit Button -->
+                <button type="submit">
+                    Create FitGear Account
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+</body>
+
+</html>
+```
