@@ -1,0 +1,689 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitGear - Fitness Equipment Store</title>
+
+    <style>
+
+        /* CSS Variables */
+
+        :root {
+            --primary: #ff3045;
+            --secondary: #e63946;
+            --dark: #171719;
+            --card: #252529;
+            --light: #f4f4f5;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #ff3045, #b71c1c);
+        }
+
+        /* Universal Selector */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--light);
+            color: #202020;
+            line-height: 1.6;
+        }
+
+        /* Header */
+
+        header {
+            background: linear-gradient(135deg, #171719, #351317);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        header h1 {
+            color: var(--primary);
+            font-size: clamp(30px, 4vw, 42px);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(255,48,69,0.4);
+        }
+
+        header p {
+            color: #cccccc;
+            letter-spacing: 2px;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        /* Navigation */
+
+        nav {
+            background: rgba(23, 23, 25, 0.96);
+            backdrop-filter: blur(15px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+
+        nav li {
+            padding: 16px 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        /* Navigation Underline Animation */
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            left: 0;
+            bottom: -8px;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after,
+        nav a:focus-visible::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+
+        .hero {
+            min-height: 330px;
+            padding: 65px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+
+            background: linear-gradient(
+                120deg,
+                #171719,
+                #641923,
+                #a51f30,
+                #351317
+            );
+
+            background-size: 300% 300%;
+            animation: gradientMove 8s ease infinite;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 750px;
+        }
+
+        .hero .tagline {
+            display: inline-block;
+            color: var(--primary);
+            border: 1px solid rgba(255,48,69,0.6);
+            padding: 6px 18px;
+            border-radius: 4px;
+            margin-bottom: 18px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            background: rgba(255,48,69,0.08);
+        }
+
+        .hero h2 {
+            font-size: clamp(32px, 5vw, 52px);
+            margin-bottom: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .hero h2 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: #e0d5d7;
+            font-size: 17px;
+        }
+
+        /* Main Container */
+
+        .container {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 30px;
+            max-width: 1250px;
+            padding: 45px 25px;
+            margin: auto;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            background: var(--dark);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            height: fit-content;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .sidebar h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            padding: 13px 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            color: #d2d2d2;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        /* Advanced Pseudo-class Selector */
+
+        .sidebar li:nth-child(odd) {
+            background: rgba(255,255,255,0.035);
+        }
+
+        .sidebar li::before {
+            content: "›";
+            color: var(--primary);
+            font-size: 20px;
+            margin-right: 10px;
+        }
+
+        .sidebar li:hover {
+            color: var(--primary);
+            padding-left: 18px;
+            background: rgba(255,48,69,0.1);
+        }
+
+        /* Main Content */
+
+        .content h2 {
+            font-size: 28px;
+            color: var(--dark);
+            display: inline-block;
+            position: relative;
+        }
+
+        .content h2::after {
+            content: "";
+            display: block;
+            width: 55%;
+            height: 4px;
+            background: var(--gradient);
+            margin-top: 5px;
+        }
+
+        /* Product Grid */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            margin-top: 28px;
+        }
+
+        /* Product Cards */
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+
+            transition:
+                transform 0.4s ease,
+                box-shadow 0.4s ease;
+        }
+
+        /* Animated Card Border */
+
+        .card::before {
+            content: "";
+            position: absolute;
+            height: 4px;
+            width: 100%;
+            top: 0;
+            left: 0;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+            z-index: 2;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 18px 35px rgba(183,28,28,0.18);
+        }
+
+        /* Product Labels */
+
+        .card::after {
+            position: absolute;
+            top: 28px;
+            left: 28px;
+            padding: 5px 12px;
+            background: var(--primary);
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            z-index: 3;
+        }
+
+        .card:nth-child(1)::after {
+            content: "POPULAR";
+        }
+
+        .card:nth-child(2)::after {
+            content: "CARDIO";
+        }
+
+        .card:nth-child(3)::after {
+            content: "STRENGTH";
+        }
+
+        /* Product Images */
+
+        .card img {
+            width: 100%;
+            height: 175px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.6s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.08);
+        }
+
+        .card h3 {
+            margin-top: 16px;
+            font-size: 21px;
+            color: var(--dark);
+        }
+
+        .card p:not(.price) {
+            color: #727272;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* Product Prices */
+
+        .price {
+            color: var(--secondary);
+            font-size: 23px;
+            font-weight: 800;
+            margin-top: 12px;
+        }
+
+        /* Buttons */
+
+        button {
+            background: var(--gradient);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 12px rgba(255,48,69,0.2);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255,48,69,0.4);
+            filter: brightness(1.1);
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        /* Focus Selector */
+
+        button:focus-visible,
+        nav a:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 4px;
+        }
+
+        /* Highlight Cards on Hover */
+
+        @supports selector(.cards:has(.card:hover)) {
+            .cards:has(.card:hover) .card:not(:hover) {
+                opacity: 0.65;
+                transform: scale(0.97);
+            }
+        }
+
+        /* Footer */
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 25px;
+            border-top: 3px solid var(--primary);
+        }
+
+        footer h3 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        footer p {
+            color: #bdbdbd;
+            font-size: 13px;
+        }
+
+        /* CSS Keyframe Animation */
+
+        @keyframes gradientMove {
+
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+
+        }
+
+        /* Tablet Responsive Design */
+
+        @media screen and (max-width: 992px) {
+
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        /* Mobile Responsive Design */
+
+        @media screen and (max-width: 768px) {
+
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav li {
+                padding: 12px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 50px 20px;
+            }
+
+        }
+
+        /* Small Mobile */
+
+        @media screen and (max-width: 480px) {
+
+            header h1 {
+                font-size: 28px;
+            }
+
+            .hero h2 {
+                font-size: 30px;
+            }
+
+            .container {
+                padding: 25px 15px;
+            }
+
+            button {
+                width: 100%;
+            }
+
+        }
+
+        /* Accessibility - Reduced Motion */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+        <h1>FitGear</h1>
+        <p>Fitness Equipment Store</p>
+    </header>
+
+    <!-- Navigation -->
+
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Equipment</a></li>
+            <li><a href="#">Offers</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="tagline">GEAR UP • LEVEL UP</span>
+
+            <h2>
+                Welcome to <span>FitGear</span>
+            </h2>
+
+            <p>
+                Get quality fitness equipment for your home and gym.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Main Container -->
+
+    <div class="container">
+
+        <!-- Sidebar -->
+
+        <div class="sidebar">
+
+            <h3>Categories</h3>
+
+            <ul>
+                <li>Dumbbells</li>
+                <li>Treadmills</li>
+                <li>Kettlebells</li>
+                <li>Exercise Bikes</li>
+                <li>Resistance Bands</li>
+                <li>Yoga Equipment</li>
+            </ul>
+
+        </div>
+
+        <!-- Main Content -->
+
+        <div class="content">
+
+            <h2>Popular Products</h2>
+
+            <p>
+                Choose from our popular fitness equipment.
+            </p>
+
+            <!-- Product Cards -->
+
+            <div class="cards">
+
+                <!-- Card 1 -->
+
+                <div class="card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61"
+                        alt="Dumbbells">
+
+                    <h3>Dumbbells</h3>
+
+                    <p>
+                        Adjustable dumbbells for strength training.
+                    </p>
+
+                    <p class="price">
+                        ₹4,999
+                    </p>
+
+                    <button>Buy Now</button>
+
+                </div>
+
+                <!-- Card 2 -->
+
+                <div class="card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1576678927484-cc907957088c"
+                        alt="Treadmill">
+
+                    <h3>Treadmill</h3>
+
+                    <p>
+                        Perfect for running and cardio workouts.
+                    </p>
+
+                    <p class="price">
+                        ₹29,999
+                    </p>
+
+                    <button>Buy Now</button>
+
+                </div>
+
+                <!-- Card 3 -->
+
+                <div class="card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1517964603305-11c0f6f66012"
+                        alt="Kettlebell">
+
+                    <h3>Kettlebell</h3>
+
+                    <p>
+                        Useful for strength and fitness exercises.
+                    </p>
+
+                    <p class="price">
+                        ₹1,499
+                    </p>
+
+                    <button>Buy Now</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <h3>FitGear Fitness Equipment Store</h3>
+
+        <p>© 2026 FitGear. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+</html>
