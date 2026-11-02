@@ -1,0 +1,108 @@
+/* =========================================================
+   validate.js  -  Ex 5: JavaScript Form Validation
+   Uses if / else and reusable functions
+   ========================================================= */
+
+// ---------- Get the form and the inputs ----------
+const form          = document.getElementById("signupForm");
+const nameInput     = document.getElementById("name");
+const emailInput    = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+
+// ---------- Reusable validator functions ----------
+// Each function answers one yes/no question (true / false)
+
+function isEmpty(value) {
+  return value.trim() === "";
+}
+
+function isValidEmail(email) {
+  const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return pattern.test(email);
+}
+
+function isStrongPassword(pw) {
+  return pw.length >= 8;
+}
+
+// ---------- Show / clear messages ----------
+
+function showError(id, message) {
+  const span = document.getElementById(id);
+  span.textContent = message;
+  span.className = "msg error";
+}
+
+function showSuccess(id, message) {
+  const span = document.getElementById(id);
+  span.textContent = message;
+  span.className = "msg success";
+}
+
+function clearErrors() {
+  ["nameError", "emailError", "passError", "formSuccess"].forEach(function (id) {
+    const span = document.getElementById(id);
+    span.textContent = "";
+    span.className = "msg";
+  });
+}
+
+// ---------- Decisions with if / else if / else ----------
+// Returns an error message, or "" when the name is valid
+function checkName(value) {
+  const name = value.trim();
+  let error = "";
+
+  if (name === "") {
+    error = "Name is required";
+  } else if (name.length < 3) {
+    error = "Use at least 3 characters";
+  } else {
+    // everything passed
+    console.log("Name is valid");
+  }
+  return error;
+}
+
+// ---------- Combining it all: validateForm() ----------
+function validateForm() {
+  let valid = true;            // start by assuming the form is valid
+  clearErrors();
+
+  // Name
+  const nameError = checkName(nameInput.value);
+  if (nameError !== "") {
+    showError("nameError", nameError);
+    valid = false;
+  } else {
+    showSuccess("nameError", "Looks good");
+  }
+
+  // Email
+  if (!isValidEmail(emailInput.value)) {
+    showError("emailError", "Enter a valid email");
+    valid = false;
+  } else {
+    showSuccess("emailError", "Looks good");
+  }
+
+  // Password (same pattern)
+  if (!isStrongPassword(passwordInput.value)) {
+    showError("passError", "Minimum 8 characters");
+    valid = false;
+  } else {
+    showSuccess("passError", "Looks good");
+  }
+
+  return valid;                // true = submit, false = block
+}
+
+// ---------- Handle the submit event ----------
+form.addEventListener("submit", (e) => {
+  if (!validateForm()) {
+    e.preventDefault();        // stay on page
+  } else {
+    showSuccess("formSuccess", "Signup successful!");
+    alert("Signup successful!");
+  }
+});
